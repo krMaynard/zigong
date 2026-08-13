@@ -45,8 +45,8 @@ const options = locales.map((l) => ({
     gap: 0.35rem;
     padding: 0.4rem 0.7rem;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    font-family: var(--font-display);
+    border-radius: var(--radius);
+    font-family: var(--font-utility);
     font-weight: 600;
     font-size: 0.9rem;
     color: var(--text-muted);
@@ -68,14 +68,14 @@ const options = locales.map((l) => ({
     padding: 0.35rem;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 0;
     box-shadow: var(--shadow-lg);
     z-index: 120;
   }
   .lang-switcher a {
     display: block;
     padding: 0.45rem 0.7rem;
-    border-radius: 8px;
+    border-radius: 0;
     text-decoration: none;
     color: var(--text);
     font-size: 0.95rem;

@@ -1,70 +1,89 @@
 /* =========================================================================
-   zigong.fyi — design system
-   "Refined but warm": an editorial, essayistic register built on ink-and-paper
-   with a single restrained Zigong accent (a deep oxblood red). Serif throughout.
+   zigong.fyi — “strata and light”
+   Brine-white paper, sandstone, mineral green, and the blue-black of an
+   industrial night. The line motif marks depth, chronology, and wayfinding.
    ========================================================================= */
 
 :root {
   color-scheme: light;
 
-  /* Accent — one restrained Zigong red. */
-  --accent: #8f2d2a;
-  --accent-deep: #6f211f;
-  --accent-soft: #f0e4dd;
+  --accent: #9a3e2d;
+  --accent-deep: #783021;
+  --accent-soft: #ead8ca;
+  --sand: #d7a143;
+  --mineral: #4f6e62;
+  --night: #102b35;
+  --on-night: #e8e9df;
 
-  /* Surfaces — warm paper. */
-  --bg: #f7f3ec;
-  --bg-elevated: #fffdf8;
-  --bg-subtle: #efe9dd;
-  --bg-rule: #e6ddcd;
+  --bg: #eeeade;
+  --bg-elevated: #f8f5eb;
+  --bg-subtle: #e3ded0;
+  --bg-rule: #d9d1c1;
 
-  /* Ink. */
-  --text: #2c2620;
-  --text-strong: #201b15;
-  --text-muted: #5e564b;
-  --text-faint: #897f72;
-  --on-accent: #faf6ee;
+  --text: #29302d;
+  --text-strong: #151c1a;
+  --text-muted: #515b56;
+  --text-faint: #626a65;
+  --on-accent: #fffaf0;
 
-  /* Lines & shadow (shadows kept very soft for an editorial feel). */
-  --border: #e4dccd;
-  --border-strong: #d3c8b4;
-  --shadow: 0 1px 2px rgba(60, 45, 25, 0.05);
-  --shadow-lg: 0 10px 30px rgba(70, 50, 25, 0.10);
+  --border: #d3ccbd;
+  --border-strong: #bcb3a2;
+  --shadow: none;
+  --shadow-lg: 0 14px 36px rgba(16, 43, 53, 0.14);
 
-  /* Type. */
-  --font-serif: "Spectral", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", Georgia, "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Helvetica Neue", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+  --font-display: "Newsreader", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", Georgia, serif;
+  --font-reading: "Newsreader", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", Georgia, serif;
+  --font-utility: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+  --font-serif: var(--font-reading);
+  --font-sans: var(--font-utility);
 
   /* Rhythm. */
-  --container: 64rem;
+  --container: 72rem;
+  --container-wide: 88rem;
   --container-narrow: 40rem;
-  --radius: 6px;
-  --radius-lg: 10px;
+  --radius: 2px;
+  --radius-lg: 2px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --accent: #e0726b;
-  --accent-deep: #ec8c85;
-  --accent-soft: #2a1f1c;
+  --accent: #db775d;
+  --accent-deep: #ef9277;
+  --accent-soft: #39251f;
+  --sand: #e6b651;
+  --mineral: #83aa9c;
+  --night: #0a1d24;
+  --on-night: #e8e9df;
 
-  --bg: #15120e;
-  --bg-elevated: #1d1914;
-  --bg-subtle: #1a1611;
-  --bg-rule: #2a241c;
+  --bg: #121a18;
+  --bg-elevated: #192320;
+  --bg-subtle: #17201e;
+  --bg-rule: #28342f;
 
-  --text: #e7ded0;
-  --text-strong: #f4ecdd;
-  --text-muted: #b1a694;
-  --text-faint: #82786a;
-  --on-accent: #15120e;
+  --text: #dddcd2;
+  --text-strong: #f4f0e5;
+  --text-muted: #b5bbb4;
+  --text-faint: #969e98;
+  --on-accent: #111715;
 
-  --border: #322b21;
-  --border-strong: #43392c;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --border: #33403a;
+  --border-strong: #4a5b53;
+  --shadow: none;
   --shadow-lg: 0 12px 34px rgba(0, 0, 0, 0.5);
+}
+
+body:lang(ja) {
+  --font-display: "Newsreader", "Noto Serif JP", "Noto Serif SC", "Noto Serif KR", Georgia, serif;
+  --font-reading: "Newsreader", "Noto Serif JP", "Noto Serif SC", "Noto Serif KR", Georgia, serif;
+  --font-utility: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
+}
+
+body:lang(ko) {
+  --font-display: "Newsreader", "Noto Serif KR", "Noto Serif SC", "Noto Serif JP", Georgia, serif;
+  --font-reading: "Newsreader", "Noto Serif KR", "Noto Serif SC", "Noto Serif JP", Georgia, serif;
+  --font-utility: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", sans-serif;
 }
 
 /* ---- Reset ------------------------------------------------------------- */
@@ -81,7 +100,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 }
 
 body {
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -99,13 +118,13 @@ a:hover { color: var(--accent); }
 
 /* ---- Typography -------------------------------------------------------- */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   color: var(--text-strong);
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.005em;
 }
-h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 650; }
 h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
 h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
 p { max-width: 38em; }
@@ -118,7 +137,7 @@ body:lang(zh), body:lang(ja), body:lang(ko) { line-height: 1.85; }
 .eyebrow {
   display: block;
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 650;
   font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -188,11 +207,11 @@ body:lang(zh), body:lang(ja), body:lang(ko) { line-height: 1.85; }
   padding: 1.5rem;
   box-shadow: var(--shadow);
   overflow: hidden;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease;
   text-decoration: none;
   color: inherit;
 }
-.card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card h3 { margin-top: 0.1rem; color: var(--text-strong); }
 .card p { color: var(--text-muted); font-size: 0.98rem; margin-top: 0.4rem; }
 .card .card-go {
@@ -236,7 +255,7 @@ body:lang(zh), body:lang(ja), body:lang(ko) { line-height: 1.85; }
 figure { margin: 0; }
 figcaption {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   line-height: 1.5;
   color: var(--text-faint);
   margin-top: 0.5rem;
@@ -266,6 +285,16 @@ figcaption {
   border: 1px solid var(--border);
 }
 .gallery figcaption { margin-top: 0.4rem; font-size: 0.8rem; }
+.gallery.gallery-natural img { aspect-ratio: auto; }
+
+/* Editorial breakouts preserve a photograph's own shape instead of forcing a crop. */
+.prose figure.figure-wide {
+  width: min(56rem, calc(100vw - (2 * var(--gutter))));
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.prose figure.figure-wide img { aspect-ratio: auto; }
 
 /* ---- Photo strip ------------------------------------------------------- */
 .photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }

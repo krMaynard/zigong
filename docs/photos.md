@@ -27,7 +27,6 @@ photo is added — all photos, no exceptions (see CLAUDE.md → "Photos").
 | `heritage/old-timber-roof.jpg` | Carved camel-hump bracket (驼峰) on a decaying beam of an ordinary (now-condemned) Zigong building, 2017 — echoes the Wang-estate carving | Heritage / Salt (merchants) | **Used** — Salt essay (Wang-estate section) |
 | `heritage/war-memorial-wall-1.jpg` | Marble memorial inscription — wartime bombing of Ziliujing; "居安思危 勿忘国耻" | Heritage / history | **Used** — Salt essay (facts attributed to the memorial) |
 | `heritage/war-memorial-wall-2.jpg` | Continuation of the memorial inscription (dated 1997.9) | Heritage / history | **Used** — Salt appendix |
-| `heritage/dino-museum-hall.jpg` | Sauropod skeleton in the museum's main hall, before a Jurassic mural | Heritage / Dinosaurs | **Used** — Dinosaurs essay |
 | `heritage/dino-museum-exterior.jpg` | Dinosaur Museum exterior — shell-like roof over the Dashanpu dig | Heritage / Dinosaurs | **Used** — Dinosaurs essay |
 | `heritage/dino-skull.jpg` | Carnivore fossil skull in a display case | Heritage / Dinosaurs | **Used** |
 | `heritage/dino-museum-preface.jpg` | The museum's "前言 / Preface" plaque (zh/en/ja) | Heritage / Dinosaurs | **Used** |
@@ -65,6 +64,24 @@ The **Culture** section's festival gallery (and one night cityscape for Everyday
 | `culture/lantern-gateways.jpg` | Illuminated gateways + deer lantern | Culture (lanterns) | **Used** |
 | `culture/lantern-entrance-2017.jpg` | "2017 自贡灯会 / 23rd Zigong Int'l Dinosaur Lantern Festival" entrance sign | Culture (lanterns) | **Used** |
 | `culture/lantern-entrance-street.jpg` | Entrance sign from the street with traffic | Culture (lanterns) | **Used** |
+
+### Batch 3 — Salt museum (2015), Dinosaur Museum (2016), Lantern Festival (2016)
+
+Selected from the author's archive for strong compositions without recognisable people. All incorporated, resized to 1800px, and exported without location metadata. Every visible caption includes the capture year.
+
+| File | Shows | Theme | Status |
+|------|-------|-------|--------|
+| `heritage/salt-museum-courtyard-panorama-2015.jpg` | Wide panorama of the Xiqin Guildhall courtyard after rain | Heritage / Salt | **Used** — Salt essay |
+| `heritage/salt-museum-courtyard-facade-2015.jpg` | Layered timber galleries and a central red lantern | Heritage / Salt | **Used** — Salt essay |
+| `heritage/salt-museum-stone-relief-2015.jpg` | Mossy dragon-and-phoenix stone relief | Heritage / Salt | **Used** — Salt essay |
+| `heritage/salt-museum-guardian-lion-street-2015.jpg` | Monumental guardian lion with the city street behind | Heritage / Salt | **Used** — Salt essay |
+| `heritage/dinosaur-sauropod-2016.jpg` | Sauropod skeleton rising beside a Jurassic mural | Heritage / Dinosaurs | **Used** — Dinosaurs essay |
+| `heritage/dinosaur-predator-2016.jpg` | Predatory dinosaur skeleton before a painted landscape | Heritage / Dinosaurs | **Used** — Dinosaurs essay |
+| `heritage/dinosaur-bonebed-2016.jpg` | Dense overlapping display of dinosaur skeletons | Heritage / Dinosaurs | **Used** — Dinosaurs essay |
+| `culture/lantern-pagoda-willow-2016.jpg` | Tiered illuminated towers behind blue willow lights | Culture / Lanterns | **Used** — Lanterns essay |
+| `culture/lantern-pagoda-branches-2016.jpg` | Illuminated pagoda seen through bare branches | Culture / Lanterns | **Used** — Lanterns essay |
+| `culture/lantern-illuminated-relief-2016.jpg` | Mythological relief before a wall of coloured light | Culture / Lanterns | **Used** — Lanterns essay |
+| `culture/lantern-corn-2016.jpg` | Cartoon corn lantern | Culture / Lanterns | **Used** — Lanterns essay |
 
 ### Businesses (People & places directory)
 

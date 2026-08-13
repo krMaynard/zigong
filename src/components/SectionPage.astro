@@ -155,9 +155,12 @@ const tocLabel = t('toc.title');
   .section-article { scroll-margin-top: 5rem; }
   .section-article + .section-article { margin-top: clamp(2.5rem, 6vw, 4rem); }
   .section-article-title {
-    margin-bottom: 1.4rem;
-    padding-bottom: 0.6rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.4rem);
+    padding: 0 0 0.75rem clamp(1rem, 3vw, 1.8rem);
     border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1;
   }
   .section-body :global(.prose :is(h2, h3)) { scroll-margin-top: 5rem; }
 
@@ -166,10 +169,8 @@ const tocLabel = t('toc.title');
     position: sticky;
     top: calc(3.75rem + 0.5rem);
     z-index: 40;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    background: var(--bg);
+    border-block: 1px solid var(--border-strong);
   }
   .toc-toggle {
     display: flex;
@@ -177,7 +178,7 @@ const tocLabel = t('toc.title');
     justify-content: space-between;
     width: 100%;
     gap: 0.5rem;
-    padding: 0.7rem 1rem;
+    padding: 0.75rem 0;
     background: none;
     border: none;
     cursor: pointer;
@@ -198,7 +199,7 @@ const tocLabel = t('toc.title');
   }
   .toc-toggle[aria-expanded='true'] .toc-chevron { transform: rotate(-135deg); }
 
-  .toc-nav { display: none; padding: 0 1rem 0.9rem; }
+  .toc-nav { display: none; padding: 0.25rem 0 1rem; }
   .toc-nav.open { display: block; }
   .toc-heading {
     display: none;
@@ -210,9 +211,9 @@ const tocLabel = t('toc.title');
     color: var(--text-faint);
     margin-bottom: 0.7rem;
   }
-  .toc-nav ol { list-style: none; padding: 0; margin: 0; }
+  .toc-nav ol { list-style: none; padding: 0 0 0 0.85rem; margin: 0; border-left: 1px solid var(--border-strong); }
   .toc-nav li { margin: 0; }
-  .toc-sub { margin: 0.2rem 0 0.4rem 0.85rem; padding-left: 0.6rem; border-left: 1px solid var(--border); }
+  .toc-sub { margin: 0.2rem 0 0.4rem 0.85rem; padding-left: 0.6rem; border-left-color: var(--border); }
   .toc-link {
     display: block;
     padding: 0.28rem 0;
@@ -221,18 +222,28 @@ const tocLabel = t('toc.title');
     line-height: 1.35;
     color: var(--text-muted);
     text-decoration: none;
-    border-left: 2px solid transparent;
-    padding-left: 0.7rem;
-    margin-left: -0.7rem;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    position: relative;
+    padding-left: 0.3rem;
+    transition: color 0.15s ease;
+  }
+  .toc-nav > ol > li > .toc-link::before {
+    content: '';
+    position: absolute;
+    top: 0.72rem;
+    left: -1.08rem;
+    width: 0.4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
   }
   .toc-sub .toc-link { font-size: 0.85rem; }
   .toc-link:hover { color: var(--accent-deep); }
   .toc-link.is-active {
     color: var(--accent-deep);
-    border-left-color: var(--accent);
     font-weight: 600;
   }
+  .toc-nav > ol > li > .toc-link.is-active::before { background: var(--accent); border-color: var(--accent); }
 
   /* ---- Sources ---- */
   .sources {
@@ -261,8 +272,6 @@ const tocLabel = t('toc.title');
       top: 5rem;
       background: none;
       border: none;
-      box-shadow: none;
-      border-radius: 0;
     }
     .toc-toggle { display: none; }
     .toc-nav { display: block; padding: 0; }
