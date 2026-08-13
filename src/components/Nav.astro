@@ -56,20 +56,19 @@ const isActive = (href: string) =>
     position: sticky;
     top: 0;
     z-index: 100;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-strong);
   }
   .nav-inner {
     display: flex;
     align-items: center;
     gap: 1rem;
-    min-height: 3.75rem;
+    min-height: 4rem;
   }
   .brand {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 1.3rem;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.38rem;
     color: var(--text-strong);
     text-decoration: none;
     white-space: nowrap;
@@ -81,7 +80,7 @@ const isActive = (href: string) =>
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 0.2rem;
+    gap: 0.75rem;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -89,17 +88,32 @@ const isActive = (href: string) =>
   }
   .nav-links a {
     display: inline-block;
-    padding: 0.4rem 0.6rem;
-    border-radius: var(--radius);
+    position: relative;
+    padding: 1.25rem 0 1.05rem;
     font-family: var(--font-sans);
     font-weight: 500;
-    font-size: 0.92rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
     text-decoration: none;
-    transition: color 0.15s ease, background 0.15s ease;
+    letter-spacing: 0.025em;
+    transition: color 0.15s ease;
   }
-  .nav-links a:hover { color: var(--accent-deep); background: var(--accent-soft); }
-  .nav-links a[aria-current='page'] { color: var(--accent-deep); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+  .nav-links a:hover { color: var(--accent-deep); }
+  .nav-links a:hover::after,
+  .nav-links a[aria-current='page']::after { transform: scaleX(1); }
+  .nav-links a[aria-current='page'] { color: var(--text-strong); }
 
   .nav-tools { display: flex; align-items: center; gap: 0.5rem; }
 
@@ -137,17 +151,17 @@ const isActive = (href: string) =>
       position: absolute;
       right: var(--gutter);
       left: var(--gutter);
-      top: 3.75rem;
+      top: 4rem;
       flex-direction: column;
       align-items: stretch;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 0;
       box-shadow: var(--shadow-lg);
-      padding: 0.5rem;
+      padding: 0.65rem 1rem;
       gap: 0.05rem;
     }
-    .nav-links.open a { display: block; }
+    .nav-links.open a { display: block; padding: 0.7rem 0; }
   }
 </style>
 

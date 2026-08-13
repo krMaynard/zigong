@@ -21,6 +21,8 @@ export interface Business {
   blurb: Loc;
   /** Cover image first; any extras render as thumbnails. Paths under /public. */
   images?: string[];
+  /** Capture year, shown wherever the listing's photography appears. */
+  photoYear?: string;
   /** Public contact number, shown as a tel: link. */
   phone?: string;
   /** Optional outbound link (official site / map). Omit for placeholders. */
@@ -58,6 +60,7 @@ export const businesses: Business[] = [
       '/images/businesses/xingkong-baseball-nets.jpg',
       '/images/businesses/xingkong-baseball-cages.jpg',
     ],
+    photoYear: '2026',
     area: { en: 'Zigong', zh: '自贡', ja: '自貢', ko: '쯔궁' },
     name: {
       en: 'Xingkong Baseball Sports Hall',
@@ -77,6 +80,7 @@ export const businesses: Business[] = [
     category: 'snacks',
     emoji: '🥟',
     images: ['/images/businesses/houshanpo-spring-rolls.jpg'],
+    photoYear: '2026',
     area: {
       en: 'Colorful Market food hall, Huashang International City (华商·国际城 · 华彩市集)',
       zh: '华商·国际城 · 华彩市集',
