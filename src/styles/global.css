@@ -31,9 +31,9 @@
   --shadow: none;
   --shadow-lg: 0 14px 36px rgba(16, 43, 53, 0.14);
 
-  --font-display: "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", "Newsreader", Georgia, serif;
+  --font-display: "Newsreader", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", Georgia, serif;
   --font-reading: "Newsreader", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", Georgia, serif;
-  --font-utility: "IBM Plex Sans", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", system-ui, sans-serif;
+  --font-utility: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
   --font-serif: var(--font-reading);
   --font-sans: var(--font-utility);
 
@@ -70,8 +70,20 @@
 
   --border: #33403a;
   --border-strong: #4a5b53;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: none;
   --shadow-lg: 0 12px 34px rgba(0, 0, 0, 0.5);
+}
+
+body:lang(ja) {
+  --font-display: "Newsreader", "Noto Serif JP", "Noto Serif SC", "Noto Serif KR", Georgia, serif;
+  --font-reading: "Newsreader", "Noto Serif JP", "Noto Serif SC", "Noto Serif KR", Georgia, serif;
+  --font-utility: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
+}
+
+body:lang(ko) {
+  --font-display: "Newsreader", "Noto Serif KR", "Noto Serif SC", "Noto Serif JP", Georgia, serif;
+  --font-reading: "Newsreader", "Noto Serif KR", "Noto Serif SC", "Noto Serif JP", Georgia, serif;
+  --font-utility: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", sans-serif;
 }
 
 /* ---- Reset ------------------------------------------------------------- */
@@ -195,7 +207,7 @@ body:lang(zh), body:lang(ja), body:lang(ko) { line-height: 1.85; }
   padding: 1.5rem;
   box-shadow: var(--shadow);
   overflow: hidden;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease;
   text-decoration: none;
   color: inherit;
 }
@@ -261,22 +273,19 @@ figcaption {
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  grid-auto-flow: dense;
   gap: clamp(1rem, 2.5vw, 1.5rem);
   margin-block: 1.9rem;
 }
 .gallery figure { margin: 0; }
 .gallery img {
   width: 100%;
-  aspect-ratio: var(--figure-ratio, auto);
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
   border: 1px solid var(--border);
 }
 .gallery figcaption { margin-top: 0.4rem; font-size: 0.8rem; }
-.gallery .portrait { --figure-ratio: 3 / 4; }
-.gallery .square { --figure-ratio: 1; }
-.gallery .panorama { --figure-ratio: 16 / 7; grid-column: 1 / -1; }
+.gallery.gallery-natural img { aspect-ratio: auto; }
 
 /* Editorial breakouts preserve a photograph's own shape instead of forcing a crop. */
 .prose figure.figure-wide {

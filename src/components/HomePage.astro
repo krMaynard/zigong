@@ -51,8 +51,11 @@ const imageByKey: Record<ThemeKey, string> = {
       <ol>
         {content.strata.map((item) => (
           <li>
-            <span class="strata-date">{item.date}</span>
-            <span class="strata-name">{item.label}</span>
+            <a href={`${localizedUrl(locale, slugByKey[item.theme])}${item.anchor ?? ''}`}>
+              <span class="strata-date">{item.date}</span>
+              <span class="strata-name">{item.label}</span>
+              <span class="strata-link" aria-hidden="true">↗</span>
+            </a>
           </li>
         ))}
       </ol>
@@ -199,9 +202,15 @@ const imageByKey: Record<ThemeKey, string> = {
   }
   .strata li {
     position: relative;
+    padding: 1rem 1rem 0 0;
+  }
+  .strata li a {
+    position: relative;
     display: grid;
     gap: 0.15rem;
-    padding: 1rem 1rem 0 0;
+    padding-right: 1rem;
+    color: inherit;
+    text-decoration: none;
   }
   .strata li::before {
     content: '';
@@ -225,6 +234,19 @@ const imageByKey: Record<ThemeKey, string> = {
     line-height: 1.4;
     color: color-mix(in srgb, var(--on-night) 73%, transparent);
   }
+  .strata-link {
+    position: absolute;
+    top: 0.15rem;
+    right: 0;
+    font-family: var(--font-utility);
+    font-size: 0.72rem;
+    color: var(--sand);
+    opacity: 0;
+    transform: translate(-0.15rem, 0.15rem);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .strata li a:hover .strata-link,
+  .strata li a:focus-visible .strata-link { opacity: 1; transform: none; }
 
   .home-intro { padding-block: clamp(4rem, 9vw, 8rem); }
   .home-intro-grid {
@@ -263,9 +285,9 @@ const imageByKey: Record<ThemeKey, string> = {
     color: inherit;
     text-decoration: none;
   }
-  .theme-entry:nth-child(1) { grid-column: span 7; }
-  .theme-entry:nth-child(2) { grid-column: span 5; padding-top: clamp(2rem, 7vw, 7rem); }
-  .theme-entry:nth-child(4) { padding-top: clamp(2rem, 5vw, 5rem); }
+  .theme-heritage { grid-column: span 7; }
+  .theme-culture { grid-column: span 5; padding-top: clamp(2rem, 7vw, 7rem); }
+  .theme-everyday { padding-top: clamp(2rem, 5vw, 5rem); }
   .theme-entry figure { overflow: hidden; }
   .theme-entry img {
     width: 100%;
@@ -273,9 +295,9 @@ const imageByKey: Record<ThemeKey, string> = {
     object-fit: cover;
     transition: transform 450ms cubic-bezier(.2,.75,.25,1), filter 250ms ease;
   }
-  .theme-entry:nth-child(1) img { aspect-ratio: 16 / 9; }
-  .theme-entry:nth-child(2) img { aspect-ratio: 4 / 5; }
-  .theme-entry:nth-child(5) img { aspect-ratio: 3 / 4; }
+  .theme-heritage img { aspect-ratio: 16 / 9; }
+  .theme-culture img { aspect-ratio: 4 / 5; }
+  .theme-people img { aspect-ratio: 3 / 4; }
   .theme-entry figcaption {
     display: flex;
     justify-content: space-between;
@@ -329,10 +351,10 @@ const imageByKey: Record<ThemeKey, string> = {
     .strata ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.8rem; }
     .theme-index { display: block; }
     .theme-entry,
-    .theme-entry:nth-child(2),
-    .theme-entry:nth-child(4) { margin-top: 2.8rem; padding-top: 0; }
-    .theme-entry:first-child { margin-top: 0; }
-    .theme-entry:nth-child(2) img,
-    .theme-entry:nth-child(5) img { aspect-ratio: 4 / 3; }
+    .theme-culture,
+    .theme-everyday { margin-top: 2.8rem; padding-top: 0; }
+    .theme-heritage { margin-top: 0; }
+    .theme-culture img,
+    .theme-people img { aspect-ratio: 4 / 3; }
   }
 </style>

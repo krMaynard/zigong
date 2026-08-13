@@ -79,10 +79,10 @@ const linkAttrs = business.url ? { href: business.url, target: '_blank', rel: 'n
     text-decoration: none;
     color: inherit;
     overflow: hidden;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.18s ease, border-color 0.18s ease;
   }
   a.biz-card:hover,
-  a.biz-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+  a.biz-card:focus-visible { transform: translateY(-4px); border-color: var(--accent); }
   .biz-card.is-placeholder { border-style: dashed; border-color: var(--border-strong); background: var(--bg-subtle); }
 
   /* Cover image bleeds to the card edges. */
@@ -132,7 +132,6 @@ const linkAttrs = business.url ? { href: business.url, target: '_blank', rel: 'n
   .biz-thumbs { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
   .biz-thumbs figure { position: relative; flex: 1 1 0; min-width: 0; }
   .biz-thumbs img {
-    flex: 1 1 0;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
